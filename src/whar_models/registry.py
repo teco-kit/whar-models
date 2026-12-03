@@ -21,6 +21,7 @@ class WHARModelID(Enum):
     GLOBAL_FUSION = "global_fusion"
     IF_CONV_TRANSFORMER = "if_conv_transformer"
     KNN = "knn"
+    LIGHTHARNET = "lightharnet"
     LITEWAY = "liteway"
     LITEWAY_LIGHT = "liteway_light"
     LSTMS_ENSEMBLE = "lstms_ensemble"
@@ -161,6 +162,14 @@ _MODEL_SPECS: dict[WHARModelID, ModelSpec] = {
         framework="torch",
         paper="IF-ConvTransformer: A Framework for Human Activity Recognition Using IMU Fusion and ConvTransformer",
         builder=_packaged_builder("if_conv_transformer", "build_if_conv_transformer"),
+    ),
+    WHARModelID.LIGHTHARNET: ModelSpec(
+        id="lightharnet",
+        name="LightHARNet",
+        family="compact_neural",
+        framework="torch",
+        paper="https://doi.org/10.1371/journal.pone.0358047",
+        builder=_packaged_builder("lightharnet", "build_lightharnet"),
     ),
     WHARModelID.LITEWAY: ModelSpec(
         id="liteway",
